@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>東京旅行スケジュール | 2027年2月16日〜19日</title>
+  <meta name="description" content="2027年2月16日から19日までの東京・舞浜旅行スケジュールを作成・調整できるウェブサイト">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">TOKYO / MAIHAMA TRIP</p>
+    <h1>東京旅行スケジュール</h1>
+    <p class="dates">2027年2月16日（火）〜 2月19日（金）</p>
+    <div class="hero-actions">
+      <button id="addButton" class="primary" type="button">＋ 予定を追加</button>
+      <button id="shareButton" type="button">共有リンクをコピー</button>
+      <button id="copyButton" type="button">予定をテキストでコピー</button>
+    </div>
+    <p class="note">予定はこの端末に保存されます。共有リンクには現在の予定が含まれるので、送った相手も同じ内容から調整できます。</p>
+  </header>
+
+  <main>
+    <nav id="dayTabs" class="day-tabs" aria-label="日付"></nav>
+    <section class="summary" aria-live="polite">
+      <div><strong id="summaryCount">0件</strong><span>の予定</span></div>
+      <p id="summaryText"></p>
+    </section>
+    <section id="timeline" class="timeline"></section>
+  </main>
+
+  <dialog id="editor">
+    <form id="editorForm" method="dialog">
+      <div class="dialog-head">
+        <h2 id="editorTitle">予定を追加</h2>
+        <button class="icon-button" type="button" id="closeButton" aria-label="閉じる">×</button>
+      </div>
+      <input type="hidden" id="fieldId">
+      <label>タイトル<input id="fieldTitle" required maxlength="80" placeholder="例：東京ディズニーシー"></label>
+      <div class="grid">
+        <label>日付
+          <select id="fieldDate">
+            <option value="2027-02-16">2月16日（火）</option>
+            <option value="2027-02-17">2月17日（水）</option>
+            <option value="2027-02-18">2月18日（木）</option>
+            <option value="2027-02-19">2月19日（金）</option>
+          </select>
+        </label>
+        <label>カテゴリ
+          <select id="fieldCategory">
+            <option>観光</option><option>移動</option><option>食事</option>
+            <option>ホテル</option><option>買い物</option><option>その他</option>
+          </select>
+        </label>
+        <label>開始時刻<input id="fieldStart" type="time"></label>
+        <label>終了時刻<input id="fieldEnd" type="time"></label>
+        <label>場所<input id="fieldPlace" maxlength="100" placeholder="例：舞浜駅"></label>
+        <label>移動手段<input id="fieldTransport" maxlength="50" placeholder="例：電車・徒歩"></label>
+      </div>
+      <label>メモ<textarea id="fieldMemo" rows="4" maxlength="500" placeholder="予約、持ち物、注意点など"></textarea></label>
+      <p id="overlapWarning" class="warning" hidden></p>
+      <div class="dialog-actions">
+        <button id="deleteButton" class="danger" type="button">削除</button>
+        <span></span>
+        <button type="button" id="cancelButton">キャンセル</button>
+        <button class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
